@@ -1,0 +1,47 @@
+{
+  "currency": "",
+  "leadTime": "",
+  "returns": "",
+  "pieces": {
+    "open-hoop": {
+      "price": null,
+      "deposit": null,
+      "payUrl": "",
+      "personPhoto": "",
+      "purity": "",
+      "weight": "",
+      "dimensions": "",
+      "stones": ""
+    },
+    "leaf-pendant": {
+      "price": null,
+      "deposit": null,
+      "payUrl": "",
+      "personPhoto": "",
+      "purity": "",
+      "weight": "",
+      "dimensions": "",
+      "stones": ""
+    },
+    "pearl-earrings": {
+      "price": null,
+      "deposit": null,
+      "payUrl": "",
+      "personPhoto": "",
+      "purity": "",
+      "weight": "",
+      "dimensions": "",
+      "stones": ""
+    },
+    "seed-necklace": {
+      "price": null,
+      "deposit": null,
+      "payUrl": "",
+      "personPhoto": "",
+      "purity": "",
+      "weight": "",
+      "dimensions": "",
+      "stones": ""
+    }
+  }
+}

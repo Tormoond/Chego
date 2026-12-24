@@ -1,0 +1,50 @@
+.outline-section {
+  padding-bottom: 96px;
+}
+
+.outline-container {
+  display: grid;
+  gap: 48px var(--gutter);
+}
+
+.outline-drawing {
+  width: 100%;
+  height: auto;
+  max-height: min(60svh, 420px);
+  overflow: visible;
+}
+
+/* The fill hides the lines that run behind */
+.outline-line {
+  fill: var(--background);
+  stroke: var(--accent);
+  stroke-width: var(--outline-width);
+  stroke-linejoin: round;
+}
+
+.outline-content .link {
+  margin-top: 32px;
+}
+
+@media screen and (min-width: 768px) {
+  .outline-container {
+    grid-template-columns: 7fr 5fr;
+    align-items: center;
+    column-gap: 40px;
+  }
+
+  .outline-drawing {
+    max-height: min(70svh, 620px);
+  }
+}
+
+@media screen and (min-width: 1280px) {
+  .outline-section {
+    display: grid;
+    align-items: center;
+  }
+
+  .outline-container {
+    column-gap: 96px;
+  }
+}

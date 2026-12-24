@@ -31,3 +31,14 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+@media screen and (min-width: 1280px) {
+  .studio-gallery {
+    grid-template-columns: 5fr 7fr;
+  }
+
+  .studio-media {
+    aspect-ratio: auto;
+    height: clamp(360px, calc(100svh - 440px), 560px);
+  }
+}

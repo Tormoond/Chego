@@ -2,6 +2,8 @@ import { defineConfig } from 'vite';
 import glob from 'glob';
 import injectHTML from 'vite-plugin-html-inject';
 import FullReload from 'vite-plugin-full-reload';
+import productFacts from './vite/product-facts';
+import headTransition from './vite/head-transition';
 
 export default defineConfig(({ command }) => {
   return {
@@ -26,6 +28,12 @@ export default defineConfig(({ command }) => {
       },
       outDir: '../dist',
     },
-    plugins: [injectHTML(), FullReload(['./src/**/**.html'])],
+    // productFacts goes after injectHTML: it fills in the finished pages
+    plugins: [
+      injectHTML(),
+      productFacts(),
+      headTransition(),
+      FullReload(['./src/**/**.html', './src/data/*.json']),
+    ],
   };
 });

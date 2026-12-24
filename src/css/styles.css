@@ -10,6 +10,7 @@
 @import url('./base/common.css');
 @import url('./base/container.css');
 @import url('./base/section.css');
+@import url('./base/page-transition.css');
 
 /* 4. Секції — у тому ж порядку, що й на сторінці */
 @import url('./header.css');
@@ -23,5 +24,15 @@
 @import url('./closing.css');
 @import url('./footer.css');
 
+/* Сторінка виробу */
+@import url('./product.css');
+@import url('./outline.css');
+@import url('./size.css');
+@import url('./process.css');
+@import url('./more.css');
+
 /* 5. Сторінка credits.html */
 @import url('./credits.css');
+
+/* 6. Рух під час скролу: останнім, бо доповнює стилі секцій */
+@import url('./base/scroll-motion.css');

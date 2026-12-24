@@ -1,0 +1,24 @@
+.more-list {
+  display: grid;
+  gap: 32px var(--gutter);
+}
+
+/* Wide enough for both ends of the necklace */
+.more-list .collection-media {
+  aspect-ratio: 5 / 4;
+}
+
+/* The domes of the earrings stay whole */
+.more-list [data-slug='pearl-earrings'] .collection-img {
+  object-position: 50% 12%;
+}
+
+@media screen and (min-width: 768px) {
+  .more-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .more-list .collection-price {
+    width: 100%;
+  }
+}

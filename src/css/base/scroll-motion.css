@@ -1,0 +1,116 @@
+/* Motion tied to the scroll, in CSS only. Browsers without scroll timelines
+   and visitors who ask for less motion see the finished page */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (animation-range: entry) {
+    /* A photo travels slowly inside its frame */
+    .drift {
+      view-timeline: --drift block;
+    }
+
+    .drift-img {
+      height: 114%;
+      animation: drift linear both;
+      animation-timeline: --drift;
+    }
+
+    /* The hero stays behind while the next section slides over it */
+    .hero-section {
+      animation: hero-recede linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+
+    /* The dark studio opens from a rounded panel to the full width */
+    .studio-section {
+      animation: studio-open linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 75%;
+    }
+
+    /* The wide photo pans over all the earrings */
+    .closing-media {
+      view-timeline: --closing block;
+    }
+
+    .closing-img {
+      --closing-travel: -15%;
+      height: 118%;
+      animation: closing-pan linear both;
+      animation-timeline: --closing;
+    }
+
+    @media screen and (min-width: 768px) {
+      .closing-img {
+        --closing-travel: -33.33%;
+        height: 150%;
+      }
+    }
+
+    /* The outline of a piece is drawn as its section comes in */
+    .outline-section {
+      view-timeline: --outline block;
+    }
+
+    .outline-line {
+      stroke-dasharray: 1;
+      animation: outline-draw linear both;
+      animation-timeline: --outline;
+      animation-range: entry 25% cover 44%;
+    }
+
+    /* The line between the steps */
+    .process-item::before {
+      animation: line-out linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 35%;
+    }
+
+    /* Thin lines are drawn out like wire */
+    .forms-item::after,
+    .care-item::after {
+      animation: line-out linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 28%;
+    }
+  }
+}
+
+@keyframes drift {
+  from {
+    translate: 0 -12.28%;
+  }
+}
+
+@keyframes hero-recede {
+  to {
+    transform: translateY(36%);
+  }
+}
+
+@keyframes studio-open {
+  from {
+    clip-path: inset(0 7% round 48px);
+  }
+
+  to {
+    clip-path: inset(0 0% round 0px);
+  }
+}
+
+@keyframes closing-pan {
+  to {
+    translate: 0 var(--closing-travel);
+  }
+}
+
+@keyframes outline-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes line-out {
+  from {
+    transform: scaleX(0);
+  }
+}

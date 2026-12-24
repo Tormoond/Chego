@@ -1,6 +1,7 @@
 import { reducedMotionQuery } from './motion';
 
-// On wide screens the section sticks and its steps change with the scroll.
+// On wide screens the section sticks and its steps change with the scroll:
+// each photo is uncovered over the last one, and a line fills beside the steps.
 // On small screens or with reduced motion it stays a plain list
 const makingRef = document.querySelector('.js-making');
 const stepRefs = [...document.querySelectorAll('.js-making-step')];
@@ -9,15 +10,30 @@ const wideScreenQuery = window.matchMedia(
 );
 
 if (makingRef && stepRefs.length > 0) {
-  const showActiveStep = () => {
-    const { top, height } = makingRef.getBoundingClientRect();
-    const progress = -top / (height - window.innerHeight);
-    const index = Math.floor(progress * stepRefs.length);
-    const activeIndex = Math.min(Math.max(index, 0), stepRefs.length - 1);
+  let isQueued = false;
 
+  const showProgress = () => {
+    isQueued = false;
+    const { top, height } = makingRef.getBoundingClientRect();
+    const passed = -top / (height - window.innerHeight);
+    const progress = Math.min(Math.max(passed, 0), 1);
+    const activeIndex = Math.min(
+      Math.floor(progress * stepRefs.length),
+      stepRefs.length - 1
+    );
+
+    makingRef.style.setProperty('--making-progress', progress.toFixed(4));
     stepRefs.forEach((stepRef, i) => {
       stepRef.classList.toggle('is-active', i === activeIndex);
+      stepRef.classList.toggle('is-shown', i <= activeIndex);
     });
+  };
+
+  const queueProgress = () => {
+    if (!isQueued) {
+      isQueued = true;
+      requestAnimationFrame(showProgress);
+    }
   };
 
   const updateMode = () => {
@@ -25,10 +41,10 @@ if (makingRef && stepRefs.length > 0) {
     makingRef.classList.toggle('is-live', isLive);
 
     if (isLive) {
-      window.addEventListener('scroll', showActiveStep, { passive: true });
-      showActiveStep();
+      window.addEventListener('scroll', queueProgress, { passive: true });
+      showProgress();
     } else {
-      window.removeEventListener('scroll', showActiveStep);
+      window.removeEventListener('scroll', queueProgress);
     }
   };
 

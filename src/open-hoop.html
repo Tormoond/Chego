@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Open hoop: chego gold jewelry</title>
+    <meta name="description" content="A gold hoop left open, with ends that taper." />
+    <meta name="theme-color" content="#f2ece3" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Open hoop: chego gold jewelry" />
+    <meta property="og:description" content="A gold hoop left open, with ends that taper." />
+    <!-- TODO: when the domain is known, make og:image a full address (https://...) and add rel="canonical" -->
+    <meta property="og:image" content="share.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="./img/favicon.svg" />
+    <link
+      rel="preload"
+      href="./fonts/woff2/geist-variable.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body>
+    <load src="partials/header.html" home="./index.html" tone="" />
+    <main id="main">
+      <load
+        src="partials/product.html"
+        slug="open-hoop"
+        name="Open hoop"
+        kind="earrings"
+        text="A gold hoop left open, with ends that taper."
+        alt="An open gold hoop with tapered ends on a white ground"
+        width="1120"
+        height="1120"
+      />
+      <load src="partials/outline.html" slug="open-hoop" shape="One line of gold, bent round and stopped before it closes." />
+      <load src="partials/size-earrings.html" kind="earrings" />
+      <load src="partials/process.html" slug="open-hoop" />
+      <load
+        src="partials/more.html"
+        first="leaf-pendant"
+        second="pearl-earrings"
+        third="seed-necklace"
+      />
+    </main>
+    <load src="partials/footer.html" home="./index.html" />
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

@@ -1,7 +1,10 @@
-<section class="section order-section" id="order" aria-labelledby="order-title">
+<section
+  class="section order-section js-order"
+  id="order"
+  aria-labelledby="order-title"
+>
   <div class="container">
-    <div class="section-head js-reveal">
-      <p class="eyebrow">06 · Order</p>
+    <div class="section-head">
       <h2 class="section-title" id="order-title">
         Order a piece <em class="serif">in your size</em>
       </h2>
@@ -11,7 +14,7 @@
       </p>
     </div>
     <div class="order-content">
-      <div class="order-card js-reveal">
+      <div class="order-card">
         <!-- TODO: put the address of the form service into data-endpoint, and the real email into action -->
         <form
           class="order-form js-order-form"
@@ -20,6 +23,13 @@
           enctype="text/plain"
           data-endpoint=""
         >
+          <div class="order-preview js-order-preview" hidden>
+            <div class="order-preview-media js-order-preview-media"></div>
+            <div>
+              <p class="order-preview-name js-order-preview-name"></p>
+              <p class="order-preview-text js-order-preview-price"></p>
+            </div>
+          </div>
           <div class="order-field">
             <label class="order-label" for="order-name">Name</label
             ><input
@@ -71,9 +81,13 @@
             </p>
           </div>
           <div class="order-field">
-            <label class="order-label" for="order-size">Size or length</label
+            <label class="order-label" for="order-size"
+              >Size or length
+              <span class="order-optional js-order-size-optional" hidden
+                >(optional)</span
+              ></label
             ><input
-              class="order-input"
+              class="order-input js-order-size"
               id="order-size"
               name="size"
               type="text"
@@ -102,7 +116,7 @@
           <p class="order-status js-order-status" role="status"></p>
         </form>
       </div>
-      <div class="order-next section-dark js-reveal">
+      <div class="order-next section-dark">
         <h3 class="order-next-title">What happens next</h3>
         <ol class="order-steps">
           <li class="order-step">

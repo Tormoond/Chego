@@ -32,6 +32,12 @@
 
   .closing-media {
     aspect-ratio: auto;
-    height: 320px;
+    height: 360px;
+  }
+}
+
+@media screen and (min-width: 1280px) {
+  .closing-media {
+    height: clamp(360px, 52svh, 520px);
   }
 }

@@ -15,6 +15,49 @@
   gap: 16px;
 }
 
+/* The chosen piece */
+.order-preview {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 8px;
+}
+
+.order-preview-media {
+  flex: none;
+  width: 80px;
+  aspect-ratio: 4 / 5;
+  border-radius: 12px;
+  background-color: var(--surface);
+  overflow: hidden;
+}
+
+.order-preview-name {
+  font: italic 400 28px/1.1 var(--font-serif);
+  letter-spacing: -0.01em;
+}
+
+.order-preview-text {
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .order-preview {
+    transition:
+      opacity 300ms var(--ease-out),
+      transform 300ms var(--ease-out);
+  }
+
+  @starting-style {
+    .order-preview {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+}
+
 .order-field {
   display: grid;
   align-content: start;
@@ -152,6 +195,7 @@
   }
 
   .order-field-full,
+  .order-preview,
   .order-status {
     grid-column: 1 / -1;
   }

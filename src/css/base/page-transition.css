@@ -1,0 +1,50 @@
+/* Between pages: a short cross-fade, the header stays. The rule that turns it on
+   is in vite/head-transition.js */
+
+.header {
+  view-transition-name: header;
+}
+
+/* The old page leaves first, so two texts never lie over each other */
+::view-transition-old(root) {
+  animation: page-out 160ms ease both;
+}
+
+::view-transition-new(root) {
+  animation: page-in 320ms ease 140ms both;
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* The photo of a piece travels between its card and its page
+   (js/page-transition.js) */
+::view-transition-group(piece-photo) {
+  z-index: 1;
+  animation-duration: 760ms;
+  animation-timing-function: cubic-bezier(0.65, 0, 0.2, 1);
+}
+
+/* The card and the page frame the photo in different proportions */
+::view-transition-old(piece-photo),
+::view-transition-new(piece-photo) {
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

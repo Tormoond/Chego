@@ -1,0 +1,106 @@
+<section
+  class="product-section js-product"
+  id="product"
+  data-slug="{=$slug}"
+  data-kind="{=$kind}"
+  aria-labelledby="product-title"
+>
+  <div class="container product-container">
+    <div class="product-gallery">
+      {{personPhoto {=$slug}}}
+      <figure
+        class="product-media product-media-piece js-product-photo"
+        style="--photo-ratio: {=$width} / {=$height}"
+      >
+        <picture>
+          <source
+            media="(max-width: 767px)"
+            srcset="./img/collection/desktop/collection-desktop-{=$slug}@2x.webp"
+            type="image/webp"
+          />
+          <img
+            class="product-img"
+            src="./img/collection/tablet/collection-tablet-{=$slug}@2x.webp"
+            alt="{=$alt}"
+            width="{=$width}"
+            height="{=$height}"
+            fetchpriority="high"
+          />
+        </picture>
+      </figure>
+    </div>
+    <div class="product-panel">
+      <p
+        class="product-message js-product-message"
+        role="status"
+        tabindex="-1"
+        hidden
+      ></p>
+      <h1 class="product-title" id="product-title">{=$name}</h1>
+      <p class="product-text">{=$text}</p>
+      <p class="product-price">{{price {=$slug}}}</p>
+      <p class="product-note">
+        <!-- pay {=$slug} -->
+        Pay {{deposit {=$slug}}} now and {{balance {=$slug}}} when the piece is
+        ready to be sent.
+        <!-- else -->
+        We reply to your request with the price and the time it takes. Nothing
+        is charged until you say yes.
+        <!-- /pay -->
+      </p>
+      <div class="product-length js-length" id="length" hidden>
+        <label class="product-label" for="product-length"
+          >Chain length in centimetres</label
+        >
+        <input
+          class="order-input product-input js-length-input"
+          id="product-length"
+          type="number"
+          inputmode="numeric"
+          min="35"
+          max="90"
+          step="1"
+          aria-describedby="product-length-error product-length-help"
+        />
+        <p class="order-error" id="product-length-error" hidden>
+          Write a length from 35 to 90 cm.
+        </p>
+        <p class="product-help" id="product-length-help">
+          <a class="product-help-link" href="#size">How to measure it</a>
+          <a class="product-help-link" href="mailto:hello@chego.example"
+            >Ask us about the length</a
+          >
+        </p>
+      </div>
+      <div class="product-action js-product-action">
+        <!-- pay {=$slug} -->
+        <a
+          class="button product-button js-product-buy"
+          href="{{payUrl {=$slug}}}"
+          data-mode="pay"
+          >Pay deposit, {{deposit {=$slug}}}</a
+        >
+        <!-- else -->
+        <a
+          class="button product-button js-product-buy"
+          href="./index.html?piece={=$slug}#order"
+          data-mode="request"
+          >Order this piece</a
+        >
+        <!-- /pay -->
+      </div>
+      {{missing {=$slug}}}
+      <dl class="product-facts">{{facts {=$slug}}}</dl>
+    </div>
+  </div>
+  <!-- On a phone: stays at the foot of the screen while the button is away -->
+  <div class="product-bar js-product-bar" inert>
+    <p class="product-bar-text">
+      <span class="product-bar-name">{=$name}</span>
+      <span>{{price {=$slug}}}</span>
+    </p>
+    <button class="button product-bar-button js-product-bar-buy" type="button">
+      <!-- pay {=$slug} -->Pay deposit<!-- else -->Order<!-- /pay -->
+    </button>
+  </div>
+</section>

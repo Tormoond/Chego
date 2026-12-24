@@ -1,0 +1,53 @@
+<section
+  class="section process-section"
+  id="process"
+  aria-labelledby="process-title"
+>
+  <div class="container">
+    <div class="section-head">
+      <h2 class="section-title" id="process-title">
+        From your order to <em class="serif">your piece</em>
+      </h2>
+    </div>
+    <!-- pay {=$slug} -->
+    <ol class="process-list">
+      <li class="process-item">
+        <h3 class="process-title">You pay the deposit</h3>
+        <p>{{deposit {=$slug}}} of {{price {=$slug}}}. Work starts after it.</p>
+      </li>
+      <li class="process-item">
+        <h3 class="process-title">The piece is made at the bench</h3>
+        <p>
+          Cut, bent, filed and polished by hand. It takes {{leadTime {=$slug}}}.
+        </p>
+      </li>
+      <li class="process-item">
+        <h3 class="process-title">You pay the rest</h3>
+        <p>
+          We email you a link to pay {{balance {=$slug}}} when the piece is
+          ready.
+        </p>
+      </li>
+      <li class="process-item">
+        <h3 class="process-title">We send it to you</h3>
+        <p>{{returns {=$slug}}}</p>
+      </li>
+    </ol>
+    <!-- else -->
+    <ol class="process-list process-list-short">
+      <li class="process-item">
+        <h3 class="process-title">You send your request</h3>
+        <p>Your name, your email and the piece you want.</p>
+      </li>
+      <li class="process-item">
+        <h3 class="process-title">We reply with a price and a time</h3>
+        <p>Nothing is made or charged until you say yes.</p>
+      </li>
+      <li class="process-item">
+        <h3 class="process-title">The piece is made at the bench</h3>
+        <p>Cut, bent, filed and polished by hand.</p>
+      </li>
+    </ol>
+    <!-- /pay -->
+  </div>
+</section>

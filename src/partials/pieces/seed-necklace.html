@@ -1,0 +1,49 @@
+<li class="collection-item {=$class} js-unveil">
+  <a
+    class="collection-link js-piece-link"
+    href="./seed-necklace.html"
+    data-slug="seed-necklace"
+    data-piece="Seed fringe necklace"
+  >
+    <div class="collection-media">
+      <picture
+        ><source
+          media="(min-width: 1280px)"
+          srcset="
+            ./img/collection/tablet/collection-tablet-seed-necklace@1x.webp 1x,
+            ./img/collection/tablet/collection-tablet-seed-necklace@2x.webp 2x
+          "
+          type="image/webp" />
+        <source
+          media="(min-width: 768px)"
+          srcset="
+            ./img/collection/tablet/collection-tablet-seed-necklace@1x.webp 1x,
+            ./img/collection/tablet/collection-tablet-seed-necklace@2x.webp 2x
+          "
+          type="image/webp" />
+        <source
+          srcset="
+            ./img/collection/desktop/collection-desktop-seed-necklace@1x.webp 1x,
+            ./img/collection/desktop/collection-desktop-seed-necklace@2x.webp 2x
+          "
+          type="image/webp" />
+        <img
+          class="collection-img collection-img-seed"
+          src="./img/collection/collection-seed-necklace.jpg"
+          alt="A gold necklace hung with a fringe of small seed-shaped drops"
+          width="560"
+          height="378"
+          loading="lazy"
+          decoding="async"
+      /></picture>
+    </div>
+    <span class="collection-order" aria-hidden="true"
+      >View<svg class="collection-icon">
+        <use href="./img/icons.svg#icon-arrow-up"></use></svg
+    ></span>
+    <div class="collection-caption">
+      <h3 class="collection-name">Seed fringe necklace</h3>
+      <p class="collection-price">{{price seed-necklace}}</p>
+    </div>
+  </a>
+</li>

@@ -1,22 +1,48 @@
+/* The section lies over the end of the hero like a sheet of paper */
+.collection-section {
+  position: relative;
+  z-index: 1;
+  margin-top: -32px;
+  border-radius: 32px 32px 0 0;
+  background-color: var(--background);
+}
+
 .collection-subtitle {
   color: var(--muted);
 }
 
+/* One tall piece, two small ones and one wide: the four fit together */
 .collection-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px var(--gutter);
+  gap: 32px var(--gutter);
+}
+
+.collection-item-tall,
+.collection-item-wide {
+  grid-column: 1 / -1;
 }
 
 .collection-link {
-  display: block;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  height: 100%;
 }
 
 .collection-media {
-  aspect-ratio: 4 / 5;
+  grid-area: 1 / 1;
+  aspect-ratio: 1;
   border-radius: 20px;
   background-color: var(--surface);
   overflow: hidden;
+}
+
+.collection-item-tall .collection-media {
+  aspect-ratio: 4 / 5;
+}
+
+.collection-item-wide .collection-media {
+  aspect-ratio: 3 / 2;
 }
 
 .collection-img {
@@ -25,7 +51,7 @@
   object-fit: cover;
   mix-blend-mode: multiply;
   filter: saturate(1.05) contrast(1.02);
-  transition: transform 600ms var(--ease);
+  transition: transform 700ms var(--ease-out);
 }
 
 .collection-img-leaf {
@@ -36,76 +62,155 @@
   object-position: 50% 70%;
 }
 
-.collection-head {
+/* The same brown and lime as the round badge of the hero */
+.collection-order {
+  grid-area: 1 / 1;
+  place-self: end;
+  z-index: 1;
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
+  align-items: center;
   gap: 8px;
-  margin-top: 16px;
+  height: 40px;
+  margin: 10px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--accent);
+  background-color: var(--brown);
+  transition:
+    color 150ms var(--ease),
+    background-color 150ms var(--ease);
+}
+
+.collection-icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  transition: transform 150ms var(--ease);
+}
+
+/* On a phone the small cards keep only the arrow, so the piece stays in view */
+@media screen and (max-width: 767px) {
+  .collection-item:not(.collection-item-tall, .collection-item-wide)
+    .collection-order {
+    gap: 0;
+    width: 36px;
+    height: 36px;
+    margin: 8px;
+    padding: 0 10px;
+    font-size: 0;
+  }
 }
 
 .collection-name {
-  font-size: var(--lead-size);
-  font-weight: 500;
-  line-height: 1.3;
-  letter-spacing: -0.01em;
+  margin-top: 14px;
+  font: italic 400 28px/1.05 var(--font-serif);
+  letter-spacing: -0.02em;
 }
 
-.collection-number {
-  font: italic 400 20px/1 var(--font-serif);
-  color: var(--muted);
+.collection-item-tall .collection-name,
+.collection-item-wide .collection-name {
+  font-size: 40px;
 }
 
-.collection-facts {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: 4px;
-  font-size: 14px;
+.collection-price {
+  margin-top: 6px;
+  font-size: 15px;
+  line-height: 1.4;
 }
 
-.collection-order {
-  display: none;
-  font-weight: 500;
+/* Uncovered from the foot up (js/unveil-animation.js) */
+@media (prefers-reduced-motion: no-preference) {
+  .collection-media {
+    clip-path: inset(0 round 20px);
+    transition: clip-path 1000ms var(--ease-out);
+    transition-delay: calc(var(--unveil-index, 0) * 110ms);
+  }
+
+  .is-veiled .collection-media {
+    clip-path: inset(100% 0 0 round 20px);
+  }
+
+  .is-veiled .collection-img {
+    transform: scale(1.25);
+  }
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .collection-order {
-    display: block;
-    opacity: 0;
-    transform: translateX(-6px);
-    transition:
-      opacity 200ms var(--ease-out),
-      transform 300ms var(--ease-out);
-  }
-
-  .collection-link:hover .collection-order,
-  .collection-link:focus-visible .collection-order {
-    opacity: 1;
-    transform: none;
-  }
-
   .collection-link:hover .collection-img {
     transform: scale(1.03);
+  }
+
+  .collection-link:hover .collection-order {
+    color: var(--black);
+    background-color: var(--accent);
+  }
+
+  .collection-link:hover .collection-icon {
+    transform: translate(2px, -2px);
   }
 }
 
 @media screen and (min-width: 768px) {
   .collection-list {
-    row-gap: 32px;
+    grid-template-columns: 6fr 4fr;
+    row-gap: 40px;
   }
 
-  .collection-media {
-    aspect-ratio: 1;
+  .collection-item-tall {
+    grid-column: auto;
+    grid-row: span 2;
+  }
+
+  .collection-item-tall .collection-media {
+    aspect-ratio: auto;
+  }
+
+  .collection-item-wide .collection-media {
+    aspect-ratio: 2 / 1;
+  }
+
+  .collection-order {
+    height: 44px;
+    margin: 16px;
+    padding: 0 18px;
+    font-size: 15px;
+  }
+
+  /* The price stands on the line of the name */
+  .collection-caption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 16px;
+    margin-top: 16px;
+  }
+
+  .collection-name {
+    margin-top: 0;
+    font-size: 32px;
+  }
+
+  .collection-price {
+    margin-top: 0;
+    font-size: 16px;
   }
 }
 
 @media screen and (min-width: 1280px) {
   .collection-list {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: 6fr 3.5fr 3.5fr;
   }
 
-  .collection-media {
-    aspect-ratio: 4 / 5;
+  .collection-item-wide {
+    grid-column: 2 / -1;
+  }
+
+  .collection-item-tall .collection-name,
+  .collection-item-wide .collection-name {
+    font-size: 48px;
   }
 }

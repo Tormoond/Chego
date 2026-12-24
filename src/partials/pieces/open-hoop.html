@@ -1,0 +1,49 @@
+<li class="collection-item {=$class} js-unveil">
+  <a
+    class="collection-link js-piece-link"
+    href="./open-hoop.html"
+    data-slug="open-hoop"
+    data-piece="Open hoop"
+  >
+    <div class="collection-media">
+      <picture
+        ><source
+          media="(min-width: 1280px)"
+          srcset="
+            ./img/collection/desktop/collection-desktop-open-hoop@1x.webp 1x,
+            ./img/collection/desktop/collection-desktop-open-hoop@2x.webp 2x
+          "
+          type="image/webp" />
+        <source
+          media="(min-width: 768px)"
+          srcset="
+            ./img/collection/tablet/collection-tablet-open-hoop@1x.webp 1x,
+            ./img/collection/tablet/collection-tablet-open-hoop@2x.webp 2x
+          "
+          type="image/webp" />
+        <source
+          srcset="
+            ./img/collection/mobile/collection-mobile-open-hoop@1x.webp 1x,
+            ./img/collection/mobile/collection-mobile-open-hoop@2x.webp 2x
+          "
+          type="image/webp" />
+        <img
+          class="collection-img"
+          src="./img/collection/collection-open-hoop.jpg"
+          alt="An open gold hoop with tapered ends on a white ground"
+          width="380"
+          height="380"
+          loading="lazy"
+          decoding="async"
+      /></picture>
+    </div>
+    <span class="collection-order" aria-hidden="true"
+      >View<svg class="collection-icon">
+        <use href="./img/icons.svg#icon-arrow-up"></use></svg
+    ></span>
+    <div class="collection-caption">
+      <h3 class="collection-name">Open hoop</h3>
+      <p class="collection-price">{{price open-hoop}}</p>
+    </div>
+  </a>
+</li>

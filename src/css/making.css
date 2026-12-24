@@ -10,8 +10,6 @@
 .making-item {
   display: grid;
   gap: 16px;
-  padding-left: 24px;
-  border-left: 2px solid var(--line);
 }
 
 .making-title {
@@ -48,17 +46,21 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: center;
     gap: var(--gutter);
-    padding: 32px 0 0;
-    border-left: 0;
+    padding-top: 32px;
     border-top: 1px solid var(--line);
   }
 }
 
+.is-live .making-list {
+  width: calc(50% - var(--gutter) / 2);
+}
+
 /* Pinned version: js/making-animation.js adds .is-live on wide screens.
-   The section is two screens tall, its content sticks while the steps change */
+   The section is taller than the screen, its content sticks while the steps
+   change */
 .making-section.is-live {
-  height: 200vh;
-  height: 200svh;
+  height: 240vh;
+  height: 240svh;
   padding: 0;
 }
 
@@ -75,19 +77,26 @@
 
 .is-live .making-head,
 .is-live .making-list {
-  width: calc(50% - var(--gutter) / 2);
+  width: calc((100% - var(--gutter)) * 5 / 12);
+}
+
+.is-live .making-head {
+  margin-bottom: 40px;
 }
 
 .is-live .making-list {
   gap: 24px;
+  padding-left: 24px;
+  background:
+    linear-gradient(var(--main), var(--main)) 0 0 / 2px
+      calc(var(--making-progress, 0) * 100%) no-repeat,
+    linear-gradient(var(--line), var(--line)) 0 0 / 2px 100% no-repeat;
 }
 
 .is-live .making-item {
   display: block;
-  padding: 0 0 0 24px;
+  padding: 0;
   border-top: 0;
-  border-left: 2px solid var(--line);
-  transition: border-color 300ms ease;
 }
 
 .is-live .making-title {
@@ -110,10 +119,6 @@
   overflow: hidden;
 }
 
-.is-live .making-item.is-active {
-  border-color: var(--accent);
-}
-
 .is-live .is-active .making-title {
   color: var(--main);
 }
@@ -124,21 +129,29 @@
   opacity: 1;
 }
 
+/* The photos lie on one another in the order of the steps, and the next one
+   is uncovered from its foot */
 .is-live .making-media {
   position: absolute;
   top: calc(50% + var(--header-height) / 2);
   right: 80px;
-  width: calc(50% - 80px - var(--gutter) / 2);
-  aspect-ratio: 4 / 3;
-  opacity: 0;
-  transform: translateY(-50%) scale(1.03);
-  transition:
-    opacity 480ms ease,
-    transform 900ms var(--ease-out);
+  width: calc((100% - 160px - var(--gutter)) * 7 / 12);
+  height: min(560px, 100svh - var(--header-height) - 96px);
+  aspect-ratio: auto;
+  transform: translateY(-50%);
+  clip-path: inset(100% 0 0 round 24px);
+  transition: clip-path 800ms var(--ease-out);
 }
 
-.is-live .is-active .making-media {
-  z-index: 1;
-  opacity: 1;
-  transform: translateY(-50%);
+.is-live .making-img {
+  transform: scale(1.14);
+  transition: transform 1100ms var(--ease-out);
+}
+
+.is-live .is-shown .making-media {
+  clip-path: inset(0 round 24px);
+}
+
+.is-live .is-shown .making-img {
+  transform: none;
 }

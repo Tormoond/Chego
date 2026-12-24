@@ -1,5 +1,8 @@
 .footer {
-  padding-bottom: 48px;
+  margin-top: 24px;
+  padding-top: 56px;
+  padding-bottom: 32px;
+  border-radius: 32px 32px 0 0;
 }
 
 .footer-content {
@@ -10,6 +13,7 @@
 
 .footer-brand {
   grid-column: 1 / -1;
+  margin-bottom: 16px;
 }
 
 .footer-logo {
@@ -24,10 +28,10 @@
 }
 
 .footer-text {
-  margin-top: 16px;
-  font-size: var(--lead-size);
-  line-height: 1.25;
-  letter-spacing: -0.035em;
+  max-width: 12ch;
+  margin-top: 24px;
+  font: italic 400 clamp(36px, 4vw, 56px) / 1 var(--font-serif);
+  letter-spacing: -0.02em;
 }
 
 .footer-title {
@@ -48,9 +52,14 @@
   min-height: 44px;
 }
 
-.footer-link:hover {
-  text-decoration: underline;
+.footer-link {
+  text-decoration: underline transparent;
   text-underline-offset: 4px;
+  transition: text-decoration-color 150ms var(--ease);
+}
+
+.footer-link:hover {
+  text-decoration-color: currentColor;
 }
 
 .footer-legal {
@@ -67,6 +76,11 @@
 }
 
 @media screen and (min-width: 768px) {
+  .footer {
+    margin-top: 48px;
+    padding-top: 88px;
+  }
+
   .footer-content {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     row-gap: 48px;

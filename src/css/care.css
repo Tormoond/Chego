@@ -4,8 +4,19 @@
 }
 
 .care-item {
+  position: relative;
   padding: 16px 0;
-  border-bottom: 1px solid var(--line);
+}
+
+.care-item:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background-color: var(--line-strong);
+  transform-origin: left;
 }
 
 .care-item:first-child {
@@ -57,7 +68,13 @@
 }
 
 @media screen and (min-width: 1280px) {
+  .care-container {
+    grid-template-columns: 6fr 6fr;
+    column-gap: 96px;
+  }
+
   .care-media {
+    order: -1;
     aspect-ratio: auto;
     height: clamp(480px, calc(100svh - 240px), 660px);
   }

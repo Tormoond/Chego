@@ -9,7 +9,9 @@ if (formRef) {
   formRef.noValidate = true;
 
   const validateField = fieldRef => {
-    const isValid = fieldRef.value.trim() !== '' && fieldRef.checkValidity();
+    const isValid =
+      !fieldRef.required ||
+      (fieldRef.value.trim() !== '' && fieldRef.checkValidity());
     const errorRef = document.getElementById(
       fieldRef.getAttribute('aria-describedby')
     );

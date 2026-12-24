@@ -1,0 +1,56 @@
+<section
+  class="section size-section size-section-chain"
+  id="size"
+  aria-labelledby="size-title"
+>
+  <div class="container size-container">
+    <div class="section-head">
+      <h2 class="section-title" id="size-title">
+        Find your <em class="serif">chain length</em>
+      </h2>
+      <p class="section-text">
+        Lay a string round your neck and let it hang where the {=$kind} should
+        sit. Mark where the ends meet, then measure the string along a ruler.
+      </p>
+    </div>
+    <div class="size-tool js-ruler" hidden>
+      <!-- Drawn by js/chain-animation.js, one unit is one centimetre -->
+      <svg
+        class="size-chain js-chain"
+        viewBox="-10 0 20 46"
+        aria-hidden="true"
+      >
+        <path class="size-chain-line js-chain-line" />
+        <load src="partials/chains/{=$kind}.html" />
+      </svg>
+      <output class="size-value js-ruler-value" for="size-ruler"
+        >Drag the line to your length</output
+      >
+      <div class="size-ruler">
+        <input
+          class="size-range js-ruler-input"
+          id="size-ruler"
+          type="range"
+          min="35"
+          max="90"
+          step="1"
+          value="45"
+          aria-label="Chain length in centimetres"
+        />
+        <ol class="size-scale" aria-hidden="true">
+          <li>40</li>
+          <li>50</li>
+          <li>60</li>
+          <li>70</li>
+          <li>80</li>
+          <li>90</li>
+        </ol>
+      </div>
+    </div>
+    <p class="size-text">
+      The chain is cut to the length you send. The drawing shows the length
+      only.
+      <a class="link js-ruler-done" href="#length">Back to the order</a>
+    </p>
+  </div>
+</section>

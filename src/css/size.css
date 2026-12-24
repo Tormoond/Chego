@@ -1,0 +1,272 @@
+.size-section,
+.process-section,
+.more-section {
+  min-height: 0;
+}
+
+.size-value {
+  display: flex;
+  align-items: end;
+  min-height: 88px;
+  font: italic 400 32px/1 var(--font-serif);
+  letter-spacing: -0.02em;
+  color: var(--muted);
+}
+
+.is-set .size-value {
+  font-size: 88px;
+  color: var(--main);
+  animation: size-value-in 260ms var(--ease-out);
+}
+
+@keyframes size-value-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+/* The chain hangs over the ruler and grows with the length
+   (js/chain-animation.js) */
+.size-tool {
+  position: relative;
+}
+
+.size-section-chain .size-value {
+  min-height: 340px;
+}
+
+.size-chain {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 330px;
+  color: var(--muted);
+  overflow: visible;
+  pointer-events: none;
+  transition: color 260ms ease;
+}
+
+.is-set .size-chain {
+  color: var(--main);
+}
+
+.size-chain path {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+}
+
+.size-chain .size-chain-line {
+  stroke-width: 0.28;
+  stroke-dasharray: 0.02 0.42;
+}
+
+.size-chain .size-chain-fringe {
+  stroke-width: 0.42;
+}
+
+.size-chain .size-chain-pendant path {
+  fill: var(--background);
+  stroke-width: 17;
+  stroke-linejoin: round;
+}
+
+.size-chain .size-chain-pendant .size-chain-stone {
+  fill: var(--accent);
+}
+
+/* A ruler from 35 to 90 cm: the thumb is 28px wide, so its middle travels
+   from 14px to 14px before the end */
+.size-ruler {
+  --ruler-steps: 55;
+  --ruler-step: calc((100% - 28px) / var(--ruler-steps));
+
+  position: relative;
+  margin-top: 16px;
+}
+
+.size-ruler::after {
+  content: '';
+  position: absolute;
+  top: 44px;
+  left: 13.5px;
+  right: 13.5px;
+  height: 22px;
+  background:
+    repeating-linear-gradient(
+        to right,
+        currentColor 0 1px,
+        transparent 1px calc((100% - 1px) / 11)
+      )
+      0 0 / 100% 22px no-repeat,
+    repeating-linear-gradient(
+        to right,
+        currentColor 0 1px,
+        transparent 1px calc((100% - 1px) / 55)
+      )
+      0 0 / 100% 10px no-repeat;
+  opacity: 0.55;
+}
+
+.size-range {
+  display: block;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  appearance: none;
+  background: transparent;
+  cursor: grab;
+}
+
+.size-range:active {
+  cursor: grabbing;
+}
+
+.size-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(var(--main), var(--main)) 0 0 /
+    calc(14px + (100% - 28px) * var(--ruler-position, 0)) 100% no-repeat
+    var(--line-strong);
+}
+
+.size-range::-moz-range-track {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(var(--main), var(--main)) 0 0 /
+    calc(14px + (100% - 28px) * var(--ruler-position, 0)) 100% no-repeat
+    var(--line-strong);
+}
+
+.size-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 28px;
+  height: 28px;
+  margin-top: -12px;
+  border: 6px solid var(--main);
+  border-radius: 50%;
+  background-color: var(--accent);
+  transition: transform 150ms var(--ease-out);
+}
+
+.size-range::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 28px;
+  height: 28px;
+  border: 6px solid var(--main);
+  border-radius: 50%;
+  background-color: var(--accent);
+  transition: transform 150ms var(--ease-out);
+}
+
+.size-range:active::-webkit-slider-thumb {
+  transform: scale(1.2);
+}
+
+.size-range:active::-moz-range-thumb {
+  transform: scale(1.2);
+}
+
+.size-range:focus-visible {
+  outline-offset: 0;
+  border-radius: 8px;
+}
+
+.size-scale {
+  position: relative;
+  height: 24px;
+  margin: 28px 14px 0;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.size-scale li {
+  position: absolute;
+  left: calc((var(--mark) * 10 - 5) / 55 * 100%);
+  transform: translateX(-50%);
+}
+
+.size-scale li:nth-child(1) {
+  --mark: 1;
+}
+
+.size-scale li:nth-child(2) {
+  --mark: 2;
+}
+
+.size-scale li:nth-child(3) {
+  --mark: 3;
+}
+
+.size-scale li:nth-child(4) {
+  --mark: 4;
+}
+
+.size-scale li:nth-child(5) {
+  --mark: 5;
+}
+
+.size-scale li:nth-child(6) {
+  --mark: 6;
+}
+
+.size-text {
+  margin-top: 32px;
+  font-size: var(--lead-size);
+}
+
+.size-care {
+  display: grid;
+  gap: 32px var(--gutter);
+}
+
+.size-care p {
+  max-width: 46ch;
+}
+
+@media screen and (min-width: 768px) {
+  .size-care {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* The chain comes down from the edge of the dark section above */
+  .size-container {
+    position: relative;
+  }
+
+  .size-container .size-tool {
+    position: static;
+  }
+
+  .size-section-chain .section-head {
+    max-width: min(760px, 100% - 300px);
+  }
+
+  .size-section-chain .size-value {
+    min-height: 250px;
+  }
+
+  .size-chain {
+    top: -112px;
+    right: 24px;
+    height: 570px;
+  }
+}
+
+@media screen and (min-width: 1280px) {
+  /* As large as the screen allows with the ruler still in view */
+  .size-section-chain {
+    --chain-space: clamp(230px, 100svh - 540px, 360px);
+  }
+
+  .size-section-chain .size-value {
+    min-height: var(--chain-space);
+  }
+
+  .size-chain {
+    top: -120px;
+    right: 12%;
+    height: calc((var(--chain-space) + 270px) * 1.1);
+  }
+}
