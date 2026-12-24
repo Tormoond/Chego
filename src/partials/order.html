@@ -1,0 +1,144 @@
+<section class="section order-section" id="order" aria-labelledby="order-title">
+  <div class="container">
+    <div class="section-head js-reveal">
+      <p class="eyebrow">06 · Order</p>
+      <h2 class="section-title" id="order-title">
+        Order a piece <em class="serif">in your size</em>
+      </h2>
+      <p class="section-text">
+        Choose the piece and send your size. We reply with the price and the
+        time it takes.
+      </p>
+    </div>
+    <div class="order-content">
+      <div class="order-card js-reveal">
+        <!-- TODO: put the address of the form service into data-endpoint, and the real email into action -->
+        <form
+          class="order-form js-order-form"
+          action="mailto:hello@chego.example"
+          method="post"
+          enctype="text/plain"
+          data-endpoint=""
+        >
+          <div class="order-field">
+            <label class="order-label" for="order-name">Name</label
+            ><input
+              class="order-input"
+              id="order-name"
+              name="name"
+              type="text"
+              autocomplete="name"
+              required
+              aria-describedby="order-name-error"
+            />
+            <p class="order-error" id="order-name-error" hidden>
+              Write the name the order is under.
+            </p>
+          </div>
+          <div class="order-field">
+            <label class="order-label" for="order-email">Email</label
+            ><input
+              class="order-input"
+              id="order-email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              inputmode="email"
+              required
+              aria-describedby="order-email-error"
+            />
+            <p class="order-error" id="order-email-error" hidden>
+              Write an email address with an @, like name@example.com.
+            </p>
+          </div>
+          <div class="order-field">
+            <label class="order-label" for="order-piece">Piece</label
+            ><select
+              class="order-input js-order-piece"
+              id="order-piece"
+              name="piece"
+              required
+              aria-describedby="order-piece-error"
+            >
+              <option value="">Choose a piece</option>
+              <option>Open hoop</option>
+              <option>Leaf pendant</option>
+              <option>Pearl branch earrings</option>
+              <option>Seed fringe necklace</option>
+            </select>
+            <p class="order-error" id="order-piece-error" hidden>
+              Choose the piece you want made.
+            </p>
+          </div>
+          <div class="order-field">
+            <label class="order-label" for="order-size">Size or length</label
+            ><input
+              class="order-input"
+              id="order-size"
+              name="size"
+              type="text"
+              autocomplete="off"
+              required
+              aria-describedby="order-size-error"
+            />
+            <p class="order-error" id="order-size-error" hidden>
+              Write a ring size or a chain length.
+            </p>
+          </div>
+          <div class="order-field order-field-full">
+            <label class="order-label" for="order-notes"
+              >Anything we should know
+              <span class="order-optional">(optional)</span></label
+            ><textarea
+              class="order-input order-textarea"
+              id="order-notes"
+              name="notes"
+              rows="4"
+            ></textarea>
+          </div>
+          <button class="button order-button js-order-submit" type="submit">
+            Order a piece
+          </button>
+          <p class="order-status js-order-status" role="status"></p>
+        </form>
+      </div>
+      <div class="order-next section-dark js-reveal">
+        <h3 class="order-next-title">What happens next</h3>
+        <ol class="order-steps">
+          <li class="order-step">
+            <span class="order-step-number">1</span>
+            <div>
+              <h4 class="order-step-title">You send the piece and your size</h4>
+              <p class="order-step-text">
+                A ring size, the inside width of a ring that fits, or the chain
+                length you wear.
+              </p>
+            </div>
+          </li>
+          <li class="order-step">
+            <span class="order-step-number">2</span>
+            <div>
+              <h4 class="order-step-title">We reply with a price and a time</h4>
+              <p class="order-step-text">
+                Nothing is made or charged until you say yes.
+              </p>
+            </div>
+          </li>
+          <li class="order-step">
+            <span class="order-step-number">3</span>
+            <div>
+              <h4 class="order-step-title">The piece is made at the bench</h4>
+              <p class="order-step-text">
+                Cut, bent, filed and polished by hand, in your size.
+              </p>
+            </div>
+          </li>
+        </ol>
+        <p class="order-mail">
+          Rather write in your own words?
+          <a class="link" href="mailto:hello@chego.example">Email us</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

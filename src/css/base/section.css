@@ -1,0 +1,59 @@
+.section {
+  padding-top: 96px;
+  padding-bottom: 48px;
+}
+
+.section-dark {
+  color: var(--main);
+  background-color: var(--background);
+}
+
+.section-head {
+  max-width: 760px;
+  margin-bottom: 32px;
+}
+
+.section-head-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+  max-width: none;
+}
+
+.section-head-row > div {
+  max-width: 760px;
+}
+
+.section-title {
+  font-size: clamp(30px, 1.72vw + 23.3px, 48px);
+  line-height: 1.1;
+}
+
+.section-text {
+  max-width: 60ch;
+  margin-top: 16px;
+  font-size: var(--lead-size);
+  line-height: 1.5;
+}
+
+@media screen and (min-width: 768px) {
+  .section {
+    padding-top: 112px;
+    padding-bottom: 64px;
+  }
+
+  .section-head {
+    margin-bottom: 48px;
+  }
+}
+
+@media screen and (min-width: 1280px) {
+  .section {
+    min-height: 100vh;
+    min-height: 100svh;
+    padding-top: 120px;
+    padding-bottom: 72px;
+  }
+}

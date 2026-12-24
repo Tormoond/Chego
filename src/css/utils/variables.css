@@ -1,0 +1,54 @@
+:root {
+  /* Brand colours */
+  --cream: #f2ece3;
+  --brown: #4a3424;
+  --lime: #d4ef3c;
+  --black: #111111;
+
+  /* Light sections (default) */
+  --background: var(--cream);
+  --surface: #e8e0d4;
+  --main: var(--brown);
+  --muted: #715d4f;
+  --accent: var(--lime);
+  --button: var(--brown);
+  --button-text: var(--cream);
+  --line: color-mix(in oklab, var(--main) 11%, transparent);
+  --line-strong: color-mix(in oklab, var(--main) 20%, transparent);
+  --error: color-mix(in oklab, #d92d20 72%, var(--main));
+
+  --font-main: 'Geist', system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+
+  --lead-size: 18px;
+  --gutter: 12px;
+  --header-height: 56px;
+
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Dark sections use the same variables with other values */
+.section-dark {
+  --background: var(--brown);
+  --surface: #553f30;
+  --main: var(--cream);
+  --muted: #bdb1a6;
+  --button: var(--lime);
+  --button-text: var(--black);
+  --line: color-mix(in oklab, var(--main) 11%, transparent);
+  --line-strong: color-mix(in oklab, var(--main) 20%, transparent);
+}
+
+@media screen and (min-width: 768px) {
+  :root {
+    --gutter: 24px;
+    --header-height: 72px;
+  }
+}
+
+@media screen and (min-width: 1280px) {
+  :root {
+    --lead-size: 20px;
+  }
+}

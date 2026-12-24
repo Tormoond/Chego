@@ -1,0 +1,178 @@
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font: 400 16px/1.55 var(--font-main);
+  color: var(--main);
+  background-color: var(--background);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+body.is-locked {
+  overflow: hidden;
+}
+
+::selection {
+  color: var(--black);
+  background-color: var(--accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--button);
+  outline-offset: 2px;
+}
+
+h1,
+h2 {
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+.serif {
+  font-family: var(--font-serif);
+  font-size: 1.08em;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  font: 400 30px/1 var(--font-serif);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+/* Small label above a section title */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.eyebrow::before {
+  content: '';
+  width: 28px;
+  height: 1px;
+  background-color: currentColor;
+  opacity: 0.6;
+}
+
+/* Buttons */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 24px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--button-text);
+  background-color: var(--button);
+  transition:
+    background-color 150ms var(--ease),
+    transform 90ms var(--ease);
+}
+
+.button:active {
+  transform: translateY(1px) scale(0.985);
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.button-icon {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  transition: transform 150ms var(--ease);
+}
+
+/* Text link with an arrow */
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  color: var(--main);
+  border-bottom: 1px solid var(--line-strong);
+  transition: border-color 150ms var(--ease);
+}
+
+.link::after {
+  content: '\2192';
+  transition: transform 150ms var(--ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .button:hover {
+    background-color: color-mix(in oklab, var(--button) 84%, var(--background));
+  }
+
+  .button:hover .button-icon,
+  .link:hover::after {
+    transform: translateX(3px);
+  }
+
+  .link:hover {
+    border-color: currentColor;
+  }
+}
+
+/* Fade up on scroll: the class is added by js/reveal-animation.js,
+   so without JavaScript everything stays visible */
+.is-hidden {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+.is-revealing {
+  transition:
+    opacity 800ms var(--ease-out),
+    transform 900ms var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+}
+
+@media screen and (min-width: 768px) {
+  .logo {
+    font-size: 34px;
+  }
+}

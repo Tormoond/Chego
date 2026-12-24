@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en" data-type="product" data-radius="soft" data-buttons="solid" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>chego: gold jewelry shaped after shells, leaves and seeds</title>
+<meta name="description" content="Earrings, pendants and necklaces cut and filed by hand, each one drawn from a form picked up outside. Order a piece in your size.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="chego: gold jewelry shaped after shells, leaves and seeds">
+<meta property="og:description" content="Earrings, pendants and necklaces cut and filed by hand, each one drawn from a form picked up outside.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f2ece3">
+<!-- <link rel="canonical" href="https://[the client's domain]/"> : the domain is still to come -->
+<meta name="site-kind" content="other">
+<meta name="page-type" content="product">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #f2ece3; --p-surface: #e8e0d4; --p-ink: #4a3424; --p-muted: #715d4f;
+  --p-accent: #d4ef3c; --p-accent-ink: #111111; --p-action: #4a3424; --p-action-ink: #f2ece3;
+  --p-inv-bg: #4a3424; --p-inv-surface: #553f30; --p-inv-ink: #f2ece3; --p-inv-muted: #bdb1a6;
+  --p-inv-accent: #d4ef3c; --p-inv-accent-ink: #111111; --p-inv-action: #d4ef3c; --p-inv-action-ink: #111111;
+  --font-display: "Geist", system-ui, sans-serif;
+  --font-text: "Geist", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.045em;
+}
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/picture-develops/moment.js">
+<link rel="modulepreload" href="assets/moments/pinned-chapters/moment.js">
+<!-- page CSS: the client's own logo and hero (Rectangle 6.jpg), the badge, and what sits inside the visuals -->
+<style>
+  /* the client's wordmark: "chego" with "jewelry" set small under it, as on the client's own design */
+  .chego-logo { display: inline-flex; align-items: baseline; gap: 6px; white-space: nowrap; line-height: 1; font-family: var(--font-display); font-weight: 400; letter-spacing: -0.04em; }
+  .chego-logo small { font-size: 13px; letter-spacing: 0; color: var(--muted); }
+
+  /* hero: the client's layout. The brown ground of the client's photograph, the words low on the left,
+     the photograph on the right columns, the turning badge on its lower left corner */
+  .hero--chego .hero__text { align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; gap: var(--s-6); }
+  .hero--chego .hero__text > * + * { margin-top: 0; }
+  .hero--chego h1 { font-size: clamp(40px, 5vw, 76px); line-height: 1.02; text-wrap: initial; }
+  .hero--chego h1 .hl { font-style: italic; color: var(--accent); }
+  .hero--chego h1 .nowrap { white-space: nowrap; }
+  .hero--chego .hero__lead { color: var(--ink); max-width: 34ch; }
+  .hero__intro > .btn-row { margin-top: var(--s-6); }
+  .hero--chego .hero__media { --ly-pos: 50% 30%; }
+  .hero-badge { position: absolute; z-index: 2; left: var(--s-5); bottom: var(--s-5); width: 148px; height: 148px; border-radius: 50%;
+    display: grid; place-items: center; background: var(--p-inv-bg); color: var(--p-inv-accent); }
+  .hero-badge__ring { position: absolute; inset: 8px; width: calc(100% - 16px); height: calc(100% - 16px); transition: transform 1200ms var(--m-ease-enter, ease); }
+  .hero-badge__ring text { font: 500 13.5px/1 var(--font-text); letter-spacing: .08em; fill: currentColor; }
+  .hero-badge__arrow { width: 44px; height: 44px; transition: transform 150ms var(--ease); }
+  .hero-badge__arrow path { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  @media (hover: hover) and (pointer: fine) {
+    .hero-badge:hover .hero-badge__ring { transform: rotate(180deg); }
+    .hero-badge:hover .hero-badge__arrow { transform: translate(3px, -3px); }
+  }
+  /* the badge turns in once with the hero's entrance */
+  @keyframes badge-in { from { transform: rotate(-120deg); opacity: 0; } to { transform: rotate(0); opacity: 1; } }
+  html.m-enter .hero-badge__ring { animation: badge-in 1100ms var(--m-ease-enter, ease) 350ms both; }
+  @media (prefers-reduced-motion: reduce) { html.m-enter .hero-badge__ring { animation: none; } .hero-badge__ring { transition: none; } }
+  @media (max-width: 1023px) {
+    .hero--chego .hero__text { justify-content: flex-start; }
+    .hero--chego .hero__media { --ly-pos-phone: 50% 32%; }
+    .hero-badge { width: 112px; height: 112px; left: var(--s-4); bottom: var(--s-4); }
+    .hero-badge__ring text { font-size: 12.5px; }
+    .hero-badge__arrow { width: 32px; height: 32px; }
+  }
+
+  /* picture-develops: the section's one photograph, on the split's right column */
+  .develop { margin: 0; border-radius: var(--r-lg); overflow: hidden; height: min(680px, calc(100svh - 220px)); }
+  .develop > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  @media (max-width: 1023px) { .develop { height: auto; aspect-ratio: 4 / 3; margin-top: var(--s-7); } }
+  .forms__list { display: grid; gap: var(--s-3); margin-top: var(--s-6); }
+  .forms__list li { font-size: var(--t-lead); line-height: 1.5; padding-bottom: var(--s-3); border-bottom: 1px solid var(--line); }
+
+  /* the studio pair: two photographs at one ratio, tops level */
+  .pair__photo { margin: 0; border-radius: var(--r-lg); overflow: hidden; aspect-ratio: 4 / 3; }
+  .pair__photo > img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  /* sizes and care: the ring beside its ruler under the words */
+  .care__photo { margin: 0; border-radius: var(--r-lg); overflow: hidden; height: min(660px, calc(100svh - 240px)); }
+  @media (max-width: 1023px) { .care__photo { height: auto; aspect-ratio: 4 / 3; margin-top: var(--s-7); } }
+  .care__photo > img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  /* the order: the form on the surface, the piece beside it */
+  .order__card { background: var(--surface); border-radius: var(--r-lg); padding: var(--s-7); }
+  .order__photo { margin: 0; border-radius: var(--r-lg); overflow: hidden; aspect-ratio: 4 / 3; }
+  .order__photo > img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  @media (max-width: 639px) { .order__card { padding: var(--s-5); } }
+</style>
+<!-- design pass: an editorial serif for accents, warmer depth, unified product frames, calmer rhythm -->
+<style>
+  :root { --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif; --ease-out: cubic-bezier(.22,1,.36,1); }
+  ::selection { background: var(--p-accent); color: var(--p-accent-ink); }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+
+  /* the serif accent: one italic voice for highlights, the logo and the footer word */
+  .serif, em.serif { font-family: var(--font-serif); font-style: italic; font-weight: 400; letter-spacing: -0.01em; }
+  h2 .serif { font-size: 1.08em; line-height: 1; }
+  h2 .muted.serif { color: var(--muted); }
+
+  /* logo */
+  .chego-logo { font-family: var(--font-serif); font-size: 34px; letter-spacing: -0.02em; line-height: 1; }
+  .nav .chego-logo { align-self: center; align-items: center; height: 44px; padding-top: 2px; }
+  .chego-logo small { font-family: var(--font-text); font-size: 13px; letter-spacing: .02em; }
+  @media (max-width: 639px) { .nav .chego-logo { font-size: 30px; } }
+
+  /* nav: a softer bar */
+  .nav { background: color-mix(in oklab, var(--p-bg) 100%, transparent); border-bottom-color: color-mix(in oklab, var(--p-ink) 10%, transparent); }
+  .nav .btn--primary { border-radius: 999px; }
+
+  /* eyebrows: a small numbered label above each heading */
+  .eyebrow { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 var(--s-4); font: 500 13px/1 var(--font-text);
+    letter-spacing: .06em; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .eyebrow::before { content: ""; width: 28px; height: 1px; background: currentColor; opacity: .6; }
+  .eyebrow--hero::before { display: none; }
+  .eyebrow__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px color-mix(in oklab, var(--accent) 22%, transparent); }
+  .ground-inverse .eyebrow { color: var(--p-inv-muted); }
+
+  /* hero: depth on the brown ground, a larger serif highlight, a softer photo frame */
+  .hero--chego { background:
+      radial-gradient(70% 90% at 0% 100%, color-mix(in oklab, var(--p-inv-bg) 80%, #000) 0%, transparent 60%),
+      radial-gradient(60% 70% at 35% 0%, color-mix(in oklab, var(--p-inv-bg) 82%, #c08a4a) 0%, transparent 70%),
+      var(--p-inv-bg); }
+  .hero--chego h1 { letter-spacing: -0.045em; }
+  .hero--chego h1 .hl { font-family: var(--font-serif); font-style: italic; font-size: 1.12em; letter-spacing: -0.02em; line-height: .9; }
+  .hero--chego .hero__lead { color: color-mix(in oklab, var(--ink) 88%, transparent); }
+  .hero--chego .btn--primary { border-radius: 999px; padding-inline: 26px 22px; }
+  .hero--chego .hero__media { border-radius: 28px; box-shadow: 0 40px 80px -40px rgba(0,0,0,.55); }
+  .hero--chego .hero__media img { transition: transform 1200ms var(--ease-out); }
+  html.m-enter:not(.m-enter-done) .hero--chego .hero__media img { transform: scale(1.06); }
+  .hero-badge { box-shadow: 0 0 0 1px color-mix(in oklab, var(--p-inv-accent) 30%, transparent), 0 18px 40px -16px rgba(0,0,0,.6); }
+  @media (hover: hover) and (pointer: fine) { .hero-badge:hover { background: color-mix(in oklab, var(--p-inv-bg) 85%, #000); } }
+
+  /* the collection: one warm backdrop for every piece, numbers, an order cue on hover */
+  #collection .tile__media { background: var(--p-surface); border-radius: 20px; }
+  #collection .tile__media > img { mix-blend-mode: multiply; filter: saturate(1.05) contrast(1.02); }
+  #collection .tile__head { align-items: baseline; }
+  .tile__no { font: italic 400 20px/1 var(--font-serif); color: var(--muted); }
+  #collection .tile__facts { display: flex; justify-content: space-between; align-items: center; }
+  .tile__cta { font-weight: 500; color: var(--ink); opacity: 0; transform: translateX(-6px); transition: opacity 200ms var(--ease-out), transform 300ms var(--ease-out); }
+  @media (hover: hover) and (pointer: fine) { a.tile:hover .tile__cta, a.tile:focus-visible .tile__cta { opacity: 1; transform: none; } }
+  @media (hover: none) { .tile__cta { display: none; } }
+
+  /* the forms: a numbered list with serif numerals */
+  .forms__list li { display: grid; grid-template-columns: 40px 1fr; align-items: baseline; padding-bottom: var(--s-4); }
+  .forms__n { font: italic 400 22px/1 var(--font-serif); color: var(--muted); }
+  .develop { border-radius: 24px; background: var(--p-surface); }
+  .develop > img { mix-blend-mode: multiply; }
+
+  /* softer frames throughout */
+  .pair__photo, .care__photo, .close__media, .mo-pc__visuals.frame, .mo-pc__visual { border-radius: 24px; }
+  .pair__photo > img, .care__photo > img { transition: transform 900ms var(--ease-out); }
+  @media (hover: hover) and (pointer: fine) { .pair__photo:hover > img, .care__photo:hover > img { transform: scale(1.03); } }
+  .care__photo { background: var(--p-surface); }
+  .care__photo > img { mix-blend-mode: multiply; }
+  .faq__item h3 { transition: color 150ms; }
+
+  /* the order: form card beside a brown "what happens next" panel */
+  .order__card { border-radius: 24px; background: color-mix(in oklab, var(--p-surface) 85%, #fff); border: 1px solid color-mix(in oklab, var(--p-ink) 8%, transparent); }
+  .field__opt { font-weight: 400; color: var(--muted); }
+  .order__card .field textarea { border-radius: 12px; background: var(--p-bg); min-height: 132px; }
+  .order__card .field textarea:focus { outline: none; border-color: var(--p-ink); box-shadow: 0 0 0 4px color-mix(in oklab, var(--p-ink) 12%, transparent); }
+  .order__card .field :is(input, select) { border-radius: 12px; background: var(--p-bg); transition: border-color 150ms, box-shadow 150ms; }
+  .order__card .field :is(input, select):focus { outline: none; border-color: var(--p-ink); box-shadow: 0 0 0 4px color-mix(in oklab, var(--p-ink) 12%, transparent); }
+  .order__card .btn--primary { border-radius: 999px; }
+  .order__next { border-radius: 24px; padding: var(--s-7); display: flex; flex-direction: column; gap: var(--s-6); background:
+      radial-gradient(80% 60% at 100% 0%, color-mix(in oklab, var(--p-inv-bg) 82%, #c08a4a) 0%, transparent 70%), var(--p-inv-bg); }
+  .order__next h3 { font: 400 28px/1.1 var(--font-serif); font-style: italic; letter-spacing: -0.01em; }
+  .order__steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-5); }
+  .order__steps li { display: grid; grid-template-columns: 40px 1fr; gap: var(--s-4); padding-bottom: var(--s-5); border-bottom: 1px solid var(--line); }
+  .order__steps li:last-child { border-bottom: 0; padding-bottom: 0; }
+  .order__steps strong { display: block; font-weight: 500; margin-bottom: 4px; }
+  .order__steps p { color: var(--muted); margin: 0; }
+  .order__n { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--accent-ink); font-weight: 500; font-size: 14px; }
+  .order__mail { margin-top: auto; color: var(--muted); }
+  .order__mail .link { color: var(--ink); white-space: nowrap; }
+  @media (max-width: 1023px) { .order__next { margin-top: var(--s-5); } }
+  @media (max-width: 639px) { .order__next { padding: var(--s-5); } }
+
+  /* buttons: pill shape across the page */
+  .btn { border-radius: 999px; }
+  .closing .btn--primary { padding-inline: 26px 22px; }
+
+  /* footer: the name set large */
+  .footer__word { margin: var(--s-6) 0 0; font: italic 400 clamp(96px, 22vw, 320px)/.8 var(--font-serif); letter-spacing: -0.04em;
+    color: color-mix(in oklab, var(--p-ink) 14%, transparent); white-space: nowrap; overflow: hidden; user-select: none; }
+  @media (max-width: 1023px) { .footer__word { display: none; } }
+
+  /* section heads fade up once as they enter (script below adds .reveal; without it everything shows) */
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity 800ms var(--ease-out), transform 900ms var(--ease-out); }
+  .reveal.is-in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
+</style>
+</head>
+<body>
+<!-- type: product (gold jewelry, chego jewelry), page type product, site-kind other
+     deal: hero: the client's own design (Rectangle 6.jpg: the photograph on its brown ground, the words low on the left,
+     the turning "shop" disc) in place of the dealt `product` hero; nav nav-split; close close-photo; footer footer-columns;
+     rhythm dark-band (the brown of the client's backdrop); buttons solid; mark: the client's wordmark replaces the dealt dots
+     palette: the client's own colours through start.mjs brand: cream ground, the brown of the photograph's backdrop as ink and
+     band, the lime of the headline as the accent on the brown; type geist (the first dealt pairing, close to the client's grotesk)
+     moments: picture-develops in #forms (the shell the pieces start from comes up like a print), pinned-chapters in #making
+     (three steps of the bench beside one frame) -->
+<header class="nav nav--split">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo chego-logo" href="#top" aria-label="chego jewelry, to the top">chego</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#collection">Shop</a></div>
+      <div class="nav__item"><a class="nav__link" href="#forms">About</a></div>
+      <div class="nav__item"><a class="nav__link" href="#making">Studio</a></div>
+      <div class="nav__item"><a class="nav__link" href="#care">Care</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="#order">Order a piece</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--split hero--chego ground-inverse" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-6">
+        <div class="hero__intro stack-5">
+        <p class="eyebrow eyebrow--hero"><span class="eyebrow__dot" aria-hidden="true"></span>Collection 01 · made to order</p>
+        <p class="hero__lead">Earrings, pendants and necklaces in gold, each cut and filed by hand from a shape picked up outside. The first collection: 4 pieces, each made in your size.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="#order">Order a piece<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
+        </div>
+        <h1 id="hero-h">gold jewelry inspired <span class="hl">by forms</span> found <span class="hl nowrap">in nature.</span></h1>
+      </div>
+      <div class="hero__media span-6 start-7">
+        <picture>
+          <source media="(max-width: 639px)" srcset="assets/img/photo-f135937699-800.jpg" data-phone-fill>
+          <img src="assets/img/photo-f135937699-1200.jpg" srcset="assets/img/photo-f135937699-800.jpg 800w, assets/img/photo-f135937699-1200.jpg 1200w" sizes="(max-width: 1023px) 100vw, 640px" width="1200" height="1651" alt="A woman with slicked-back hair wearing a wide hammered gold cuff of twisted links and a curved gold earring" fetchpriority="high" data-source="stand-in" data-subject="product: gold cuff and earring, worn">
+        </picture>
+        <a class="hero-badge" href="#collection" aria-label="See the collection">
+          <svg class="hero-badge__ring" viewBox="0 0 120 120" aria-hidden="true">
+            <defs><path id="badge-circle" d="M60,60 m-48,0 a48,48 0 1,1 96,0 a48,48 0 1,1 -96,0"/></defs>
+            <text><textPath href="#badge-circle" textLength="296">see the collection · shop now · </textPath></text>
+          </svg>
+          <svg class="hero-badge__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M9 6h9v9"/></svg>
+        </a>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="collection" aria-labelledby="collection-h">
+    <div class="wrap">
+      <div class="section-head section-head--row">
+        <div><p class="eyebrow">01 · The collection</p><h2 id="collection-h">The first gold collection. <span class="muted serif">Four pieces, made in your size.</span></h2></div>
+        <a class="link" href="#making">See how a piece is made</a>
+      </div>
+      <div class="grid">
+        <a class="tile tile--portrait span-3" href="#order">
+          <div class="tile__media"><img src="assets/img/photo-f60845874-960.jpg" srcset="assets/img/photo-f60845874-500.jpg 500w, assets/img/photo-f60845874-960.jpg 960w" sizes="(max-width: 639px) 50vw, 302px" width="960" height="960" alt="An open gold hoop with tapered ends on a white ground" loading="lazy" decoding="async" data-source="stand-in" data-subject="product: open hoop" style="object-position: 50% 50%"></div>
+          <div class="tile__head"><h3>Open hoop</h3><span class="tile__no" aria-hidden="true">01</span></div>
+          <p class="tile__facts"><span>Price on request</span><span class="tile__cta" aria-hidden="true">Order →</span></p>
+        </a>
+        <a class="tile tile--portrait span-3" href="#order">
+          <div class="tile__media"><img src="assets/img/photo-f18049316-960.jpg" width="960" height="821" alt="A curled gold leaf pendant set with one small stone, on a fine gold chain" loading="lazy" decoding="async" data-source="stand-in" data-subject="product: leaf pendant" style="object-position: 40% 50%"></div>
+          <div class="tile__head"><h3>Leaf pendant</h3><span class="tile__no" aria-hidden="true">02</span></div>
+          <p class="tile__facts"><span>Price on request</span><span class="tile__cta" aria-hidden="true">Order →</span></p>
+        </a>
+        <a class="tile tile--portrait span-3" href="#order">
+          <div class="tile__media"><img src="assets/img/photo-f17194019-500.jpg" srcset="assets/img/photo-f17194019-500.jpg 500w, assets/img/photo-f17194019-960.jpg 960w" sizes="(max-width: 639px) 50vw, 302px" width="960" height="1280" alt="Two gold dome earrings with branches of small pearls wired below them" loading="lazy" decoding="async" data-source="stand-in" data-subject="product: pearl branch earrings"></div>
+          <div class="tile__head"><h3>Pearl branch earrings</h3><span class="tile__no" aria-hidden="true">03</span></div>
+          <p class="tile__facts"><span>Price on request</span><span class="tile__cta" aria-hidden="true">Order →</span></p>
+        </a>
+        <a class="tile tile--portrait span-3" href="#order">
+          <div class="tile__media"><img src="assets/img/photo-f60410359.jpg" width="1280" height="865" alt="A gold necklace hung with a fringe of small seed-shaped drops" loading="lazy" decoding="async" data-source="stand-in" data-subject="product: seed fringe necklace" style="object-position: 50% 70%"></div>
+          <div class="tile__head"><h3>Seed fringe necklace</h3><span class="tile__no" aria-hidden="true">04</span></div>
+          <p class="tile__facts"><span>Price on request</span><span class="tile__cta" aria-hidden="true">Order →</span></p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="forms" aria-labelledby="forms-h">
+    <div class="wrap grid grid--top">
+      <div class="span-6">
+        <div class="section-head">
+          <p class="eyebrow">02 · The forms</p>
+          <h2 id="forms-h">Gold pieces shaped after <em class="serif">shells, leaves and seeds</em></h2>
+          <p>A cowrie shell, a curled leaf, a seed head. We keep its outline and leave the rest out.</p>
+        </div>
+        <ul class="forms__list">
+          <li><span class="forms__n">i.</span>The shell gives the hollow of the pendant</li>
+          <li><span class="forms__n">ii.</span>The leaf gives the curl of its edge</li>
+          <li><span class="forms__n">iii.</span>The seed head gives the fringe of drops</li>
+        </ul>
+      </div>
+      <figure class="develop span-6 start-7" data-moment="picture-develops"><img src="assets/img/photo-f60933306.jpg" width="1280" height="1024" alt="Two small gold pendants shaped like a cowrie shell and a scallop shell" loading="lazy" decoding="async" data-source="stand-in" data-subject="product: shell pendants"></figure>
+    </div>
+  </section>
+
+  <section class="section" id="making" style="--h: 2" data-moment="pinned-chapters" aria-labelledby="making-h">
+    <div class="wrap mo-pc__grid">
+      <div class="mo-pc__text">
+        <p class="eyebrow">03 · The bench</p>
+        <h2 id="making-h">How the gold is worked <em class="serif">at the bench</em></h2>
+        <ol class="mo-pc__steps">
+          <li class="mo-pc__step">
+            <h3>Step 1: your size, measured first</h3>
+            <p>A ring is cut to the size you send us, a chain to the length you wear. Nothing is made before that.</p>
+            <figure class="mo-pc__visual"><img src="assets/img/photo-f16395362.jpg" alt="A ring mandrel, a set of sizing rings and a plastic ring gauge on a white table" width="1280" height="960" loading="lazy" decoding="async" data-source="stand-in" data-subject="sizing tools"></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>Step 2: chain links bent one by one</h3>
+            <p>Chains and fringes are bent from wire by hand at the bench pin, then joined and soldered.</p>
+            <figure class="mo-pc__visual"><img src="assets/img/photo-f147096639.jpg" alt="Hands holding a braided chain at a wooden jeweller's bench with pliers behind" width="1280" height="854" loading="lazy" decoding="async" data-source="stand-in" data-subject="chain making at the bench"></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>Step 3: every edge filed smooth</h3>
+            <p>The last step is the file and the polish, so no edge catches on skin, hair or a sleeve.</p>
+            <figure class="mo-pc__visual"><img src="assets/img/photo-f199499812.jpg" alt="Two hands filing the edge of a ring held against a steel file" width="1280" height="853" loading="lazy" decoding="async" data-source="stand-in" data-subject="filing a ring"></figure>
+          </li>
+        </ol>
+      </div>
+      <div class="mo-pc__visuals frame"></div>
+    </div>
+  </section>
+
+  <section class="section ground-inverse" id="studio" aria-labelledby="studio-h">
+    <div class="wrap">
+      <div class="section-head section-head--row">
+        <div><p class="eyebrow">04 · The studio</p><h2 id="studio-h">A wall of hammers for <em class="serif">hand-hammered gold</em></h2><p>Each hammer leaves its own mark on the metal. That mark stays on the finished piece.</p></div>
+        <a class="link" href="#care">Read about sizes and care</a>
+      </div>
+      <div class="grid grid--top">
+        <figure class="pair__photo span-6"><img src="assets/img/photo-f23605821-960.jpg" sizes="(max-width: 639px) 100vw, 628px" width="960" height="1444" alt="Rows of small jeweller's hammers with worn wooden handles hung on a board" loading="lazy" decoding="async" data-source="stand-in" data-subject="the studio's hammers" style="object-position: 50% 45%"></figure>
+        <figure class="pair__photo span-6"><img src="assets/img/photo-f91502726-960.jpg" sizes="(max-width: 639px) 100vw, 628px" width="960" height="788" alt="A brushed metal cuff and a cut citrine on a wooden bench pin beside a file" loading="lazy" decoding="async" data-source="stand-in" data-subject="a cuff on the bench pin"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="care" aria-labelledby="care-h">
+    <div class="wrap grid grid--top">
+      <div class="span-6">
+        <div class="section-head">
+          <p class="eyebrow">05 · Care</p>
+          <h2 id="care-h">Sizes and care for <em class="serif">gold jewelry</em></h2>
+          <p>What to send us with an order, and how to keep gold bright. <a class="link" href="#order">Write to us about a size</a></p>
+        </div>
+        <div class="faq">
+          <div class="faq__item"><h3>How do I give my ring size?</h3><p>Send the size of a ring that fits you, or the inside width of that ring in millimetres.</p></div>
+          <div class="faq__item"><h3>Can a chain be made longer?</h3><p>Yes. Tell us the length you wear and the chain is cut to it.</p></div>
+          <div class="faq__item"><h3>How do I clean gold?</h3><p>Warm water, a drop of mild soap and a soft brush, then dry it with a soft cloth.</p></div>
+          <div class="faq__item"><h3>What harms gold jewelry?</h3><p>Chlorine, perfume and hand cream. Put jewelry on last and take it off before a swim.</p></div>
+        </div>
+      </div>
+      <figure class="care__photo span-6 start-7"><img src="assets/img/photo-f60412913.jpg" srcset="assets/img/photo-f60412913-960.jpg 960w, assets/img/photo-f60412913.jpg 1280w" sizes="(max-width: 1023px) 100vw, 628px" width="1280" height="1707" alt="A small gold ring with a leaf-shaped bezel beside a metric ruler" loading="lazy" decoding="async" data-source="stand-in" data-subject="ring and ruler" style="object-position: 50% 62%"></figure>
+    </div>
+  </section>
+
+  <section class="section" id="order" aria-labelledby="order-h">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">06 · Order</p>
+        <h2 id="order-h">Order a piece <em class="serif">in your size</em></h2>
+        <p>Choose the piece and send your size. We reply with the price and the time it takes.</p>
+      </div>
+      <div class="grid grid--top">
+      <div class="order__card span-6">
+        <form class="form" action="mailto:hello@chego.example" method="post" enctype="text/plain" data-endpoint="" data-sent="Your order request is in. We reply with a price." novalidate>
+          <div class="field"><label for="f-name">Name</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err">
+            <p class="field__error" id="f-name-err" hidden>Write the name the order is under.</p></div>
+          <div class="field"><label for="f-email">Email</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-err">
+            <p class="field__error" id="f-email-err" hidden>Write an email address with an @, like name@example.com.</p></div>
+          <div class="field"><label for="f-piece">Piece</label>
+            <select id="f-piece" name="piece" required aria-describedby="f-piece-err">
+              <option value="">Choose a piece</option>
+              <option>Open hoop</option>
+              <option>Leaf pendant</option>
+              <option>Pearl branch earrings</option>
+              <option>Seed fringe necklace</option>
+            </select>
+            <p class="field__error" id="f-piece-err" hidden>Choose the piece you want made.</p></div>
+          <div class="field"><label for="f-size">Size or length</label>
+            <input id="f-size" name="size" type="text" autocomplete="off" required aria-describedby="f-size-err">
+            <p class="field__error" id="f-size-err" hidden>Write a ring size or a chain length.</p></div>
+          <div class="field field--full"><label for="f-notes">Anything we should know <span class="field__opt">(optional)</span></label>
+            <textarea id="f-notes" name="notes" rows="4"></textarea></div>
+          <div class="btn-row"><button class="btn btn--primary" type="submit">Order a piece</button></div>
+          <p class="form__status" role="status" data-form-status></p>
+        </form>
+      </div>
+      <div class="order__next ground-inverse span-6">
+        <h3>What happens next</h3>
+        <ol class="order__steps">
+          <li><span class="order__n">1</span><div><strong>You send the piece and your size</strong><p>A ring size, the inside width of a ring that fits, or the chain length you wear.</p></div></li>
+          <li><span class="order__n">2</span><div><strong>We reply with a price and a time</strong><p>Nothing is made or charged until you say yes.</p></div></li>
+          <li><span class="order__n">3</span><div><strong>The piece is made at the bench</strong><p>Cut, bent, filed and polished by hand, in your size.</p></div></li>
+        </ol>
+        <p class="order__mail">Rather write in your own words? <a class="link" href="mailto:hello@chego.example">Email us</a></p>
+      </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--photo">
+      <div class="section-head--split">
+        <div><h2 id="close-h">Have a piece made <em class="serif">in your size</em></h2><p class="t-lead">Tell us the piece and the size, and we reply with the price.</p></div>
+        <a class="btn btn--primary" href="#order">Order a piece<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+      <div class="close__media" style="--pos: 50% 40%"><img src="assets/img/photo-f145759522.jpg" width="1280" height="853" alt="Three pairs of gold filigree hoop earrings on a dark grey cloth" loading="lazy" decoding="async" data-source="stand-in" data-subject="earrings"></div>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo chego-logo" href="#top" aria-label="chego jewelry, to the top">chego<small>jewelry</small></a>
+          <p class="footer__lede">Gold jewelry after forms in nature.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>Shop</h3><ul><li><a href="#collection">The collection</a></li><li><a href="#order">Order form</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>About</h3><ul><li><a href="#forms">Shapes from nature</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Studio</h3><ul><li><a href="#making">At the bench</a></li><li><a href="#studio">The hammers</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Care</h3><ul><li><a href="#care">Sizes and care</a></li><li><a href="mailto:hello@chego.example">Email us</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 chego jewelry</span>
+        <div class="socials"></div>
+        <a class="credits" href="credits.html">Photographs via Wikimedia Commons</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script>
+  // fade section heads up once as they come on screen; nothing is hidden without this script or under reduced motion
+  (function () {
+    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var els = document.querySelectorAll('main > section:not(.hero):not([data-moment]) .section-head, #collection .tile, #care .faq__item, #order .order__card, #order .order__next, .closing__cta > .section-head--split');
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    els.forEach(function (el, i) {
+      var r = el.getBoundingClientRect();
+      if (r.top < innerHeight) return;            // already on screen: leave it as it is
+      el.classList.add('reveal');
+      if (el.matches('.tile, .faq__item')) el.style.transitionDelay = (Array.prototype.indexOf.call(el.parentNode.children, el) * 80) + 'ms';
+      io.observe(el);
+    });
+  })();
+</script>
+</body>
+</html>

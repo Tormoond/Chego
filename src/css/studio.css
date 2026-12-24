@@ -1,0 +1,33 @@
+.studio-gallery {
+  display: grid;
+  gap: 12px var(--gutter);
+}
+
+.studio-media {
+  aspect-ratio: 4 / 3;
+  border-radius: 24px;
+  overflow: hidden;
+}
+
+.studio-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 900ms var(--ease-out);
+}
+
+.studio-img-hammers {
+  object-position: 50% 45%;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .studio-media:hover .studio-img {
+    transform: scale(1.03);
+  }
+}
+
+@media screen and (min-width: 768px) {
+  .studio-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

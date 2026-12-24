@@ -1,0 +1,44 @@
+<header class="header js-header">
+  <div class="container header-container">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <a
+      class="logo header-logo"
+      href="{=$home}#main"
+      aria-label="chego jewelry, to the top"
+      >chego</a
+    >
+    <nav class="header-nav" id="header-nav" aria-label="Main">
+      <ul class="header-list">
+        <li class="header-item">
+          <a class="header-link" href="{=$home}#collection">Shop</a>
+        </li>
+        <li class="header-item">
+          <a class="header-link" href="{=$home}#forms">About</a>
+        </li>
+        <li class="header-item">
+          <a class="header-link" href="{=$home}#making">Studio</a>
+        </li>
+        <li class="header-item">
+          <a class="header-link" href="{=$home}#care">Care</a>
+        </li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <a class="button header-button" href="{=$home}#order">Order a piece</a>
+    </div>
+    <button
+      class="header-toggle js-menu-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="header-nav"
+      aria-label="Menu"
+    >
+      <svg class="header-icon-open" width="18" height="18" aria-hidden="true">
+        <use href="./img/icons.svg#icon-menu"></use>
+      </svg>
+      <svg class="header-icon-close" width="18" height="18" aria-hidden="true">
+        <use href="./img/icons.svg#icon-close"></use>
+      </svg>
+    </button>
+  </div>
+</header>
